@@ -1,0 +1,24 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cross-Origin-Embedder-Policy = "require-corp"
+    Cross-Origin-Opener-Policy = "same-origin"
+
+[build.environment]
+  NODE_VERSION = "20"
+  # Firebase Web API keys are intended to be public — access is gated by
+  # Firebase Security Rules and API key restrictions in the Google Cloud
+  # console — so the bundled VITE_FIREBASE_API_KEY value is excluded from
+  # Netlify's secrets scanner. Smart detection is disabled because it
+  # pattern-matches the AIza* prefix and would otherwise flag the public key.
+  SECRETS_SCAN_OMIT_KEYS = "VITE_FIREBASE_API_KEY"
+  SECRETS_SCAN_SMART_DETECTION_ENABLED = "false"
